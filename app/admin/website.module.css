@@ -1,0 +1,26 @@
+.editor{max-width:1100px;margin:auto}
+.top,.actions,.caption{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.top h1{font-size:2rem;margin:0}
+.top a{text-decoration:underline;text-underline-offset:4px}
+.actions{position:sticky;top:0;background:white;padding:14px 0;border-bottom:1px solid var(--line);align-items:end;z-index:1}
+.actions label{flex:1;min-width:200px}
+.actions button{margin:0;height:46px}
+.actions div{width:100%;font-weight:600}
+.editor button:disabled{opacity:.55;cursor:default}
+.editor p{font-size:.94rem;color:#47596d}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;border:none;padding:0;margin:22px 0;min-width:0}
+.field,.wide{min-width:0}
+.wide{grid-column:1/-1}
+.caption{margin-bottom:6px}
+.caption button{padding:0;border:none;color:#845800;font-size:.84rem;margin:0;text-decoration:underline}
+.fields input,.fields textarea{font:inherit}
+.fields textarea{resize:vertical}
+.preview{background:#dfe7ef;padding:12px;border-radius:12px;margin-bottom:8px}
+.preview img{width:100%;height:120px;object-fit:contain}
+.fields input[type=file]{padding:8px;margin-top:6px;font-size:.85rem}
+@media(max-width:800px){
+  .actions{top:59px;gap:8px}
+  .actions label{flex-basis:100%}
+  .actions button{font-size:.88rem;padding:6px 10px}
+  .fields{grid-template-columns:minmax(0,1fr)}
+}

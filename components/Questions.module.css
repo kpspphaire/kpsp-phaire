@@ -1,0 +1,40 @@
+.faq{padding:clamp(28px,3.5vw,50px) 0;background:#fff}
+.faq>div{display:grid;grid-template-columns:1fr 1.85fr;gap:5%;align-items:stretch}
+.intro>span{display:flex;align-items:center;gap:12px;font-size:.78rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#846008}
+.intro>span::before{content:"";background:var(--gold);width:36px;height:2px}
+.intro h2{font-size:clamp(2.1rem,3.6vw,3.2rem);line-height:1.04;margin:10px 0 16px}
+.intro em{display:block;font:italic 1.05em Georgia,serif;color:#936809}
+.faq p{color:#455d74;line-height:1.5;margin:0}
+.intro>a{display:inline-flex;align-items:center;gap:14px;margin-top:14px;font-weight:600;border-bottom:2px solid var(--gold)}
+.list details{background:var(--soft);padding:0;border:1px solid transparent;border-radius:16px}
+.list details+details{margin-top:8px}
+.list summary{display:flex;align-items:center;justify-content:space-between;gap:14px;list-style:none;padding:11px 18px;line-height:1.4;font-size:1rem;border-radius:16px}
+.list summary::-webkit-details-marker{display:none}
+.list summary::after{content:"+";display:grid;place-items:center;flex:none;width:28px;height:28px;background:white;color:var(--navy);border-radius:50%;font:22px/1 Arial,sans-serif}
+.list details[open]{background:white;border-color:#dfc47b;box-shadow:0 8px 24px #0b23410b}
+.list details[open] summary::after{content:"−";background:var(--navy);color:#ffcf6b}
+.list summary:hover::after{background:#ffcf6b;color:var(--navy)}
+.list p{padding:0 18px 15px}
+.intro{display:flex;flex-direction:column;align-items:flex-start}
+.guide{
+  width:100%;flex:1;display:flex;flex-direction:column;justify-content:center;
+  padding:20px;border-radius:18px;color:white;
+  background:linear-gradient(110deg,#071c36fa,#071c36c9),url('/category-new-launch.webp') center 38%/cover;
+}
+.guide h3{color:#ffcf6b;font-size:1.15rem;margin:0}
+.guide ul{list-style:none;margin:10px 0 14px;padding:0;font-size:.94rem;line-height:1.45}
+.guide li{display:flex;gap:9px;padding-block:3px}
+.guide li::before{content:"✓";color:#ffcf6b}
+.guide div{display:flex;gap:6px 16px;flex-wrap:wrap;border-top:1px solid #ffffff42;padding-top:10px}
+.guide a{color:#ffda86;font-size:.88rem;font-weight:500}
+.guide a:hover{text-decoration:underline}
+@media(max-width:960px){
+  .guide{flex:auto;padding:16px}
+  .guide ul{margin:6px 0 10px}
+  .faq>div{grid-template-columns:1fr;gap:24px}
+  .intro em{display:inline}
+  .intro h2{margin:10px 0}
+  .intro>a{margin-top:12px}
+  .list summary{padding:11px 14px;font-size:1rem}
+  .list p{padding:0 14px 16px}
+}

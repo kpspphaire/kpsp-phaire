@@ -1,0 +1,2 @@
+{"name":"kpsp-phaire","private":true,"scripts":{"dev":"next dev","build":"next build","start":"next start","seed":"node --env-file=.env.local scripts/seed.mjs"},
+"dependencies":{"next":"^15","react":"^19","react-dom":"^19","mongoose":"^8","framer-motion":"^11","jose":"^5","bcryptjs":"^2"}}

@@ -1,0 +1,69 @@
+.inbox{max-width:1500px;margin:auto;overflow-wrap:anywhere}
+.inbox button{margin:0}
+.inbox button:disabled{opacity:.55;cursor:default}
+.heading,.actions,.bottom,.pager{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.heading,.bottom{justify-content:space-between}
+.heading h1,.heading h2{margin:0;letter-spacing:-.03em}
+.heading h1{font-size:clamp(1.8rem,3vw,2.4rem)}
+.heading h2{font-size:1.6rem}
+.heading>div:first-child{min-width:0;flex:1}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0}
+.stats button{text-align:left;background:var(--soft);padding:14px 18px;font-size:.93rem;border-radius:16px}
+.stats strong{display:block;font-size:1.7rem;line-height:1.25;margin-top:6px}
+.stats button[aria-pressed=true]{background:var(--navy);color:white;border-color:var(--navy)}
+.stats button[aria-pressed=true] strong{color:#ffcf6b}
+.tools{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:12px}
+.tools input,.tools select,.fields input{min-width:0}
+.inbox small{display:block;font-size:.83rem;color:#53647b}
+.list{display:grid;gap:12px}
+.row{border:1px solid var(--line);border-radius:16px;display:flex;align-items:center;gap:12px;padding:16px}
+.row:hover,.row:focus-within{border-color:#c9a04d;box-shadow:0 5px 16px #0b23410b}
+.row .record{background:none;flex:1;min-width:0;border:none;text-align:left;padding:0;display:grid;align-items:center;grid-template-columns:1fr 1.2fr 1fr;gap:4px 16px;font-size:.95rem}
+.record>span{min-width:0}
+.record strong{display:block;font-size:1.06rem}
+.record b{display:inline-block;border-radius:20px;padding:3px 10px;background:#edf1f7;font-size:.8rem}
+.record b[data-status="New"]{color:#185596;background:#e1efff}
+.record b[data-status="Booked"],.record b[data-status="Interested"]{color:#106448;background:#d9f6eb}
+.record b[data-status="Follow-up"]{color:#805300;background:#fff1cf}
+.record b[data-status="Lost"],.record .due{color:#a63426}
+.excerpt{display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;font-size:.85rem;color:#53647b}
+.record .view{color:#815a07;font-weight:600;font-size:.87rem}
+.actions a{display:inline-flex;padding:8px 13px;border-radius:10px;background:var(--soft);font-weight:600;font-size:.9rem}
+.actions a:first-child{background:var(--navy);color:white}
+.actions a.chat{background:#e0f7ea;color:#126443}
+.actions a:hover{text-decoration:underline}
+.pager{justify-content:center;margin-top:20px}
+.dialog{color:var(--navy);width:min(640px,94vw);max-height:92dvh;overscroll-behavior:contain;background:white;border:0;border-radius:20px;padding:0}
+.dialog::backdrop{background:#071d39a6;backdrop-filter:blur(4px)}
+body:has(.dialog[open]){overflow:hidden}
+.dialog form{padding:24px 24px 0}
+.dialog fieldset{padding:0;margin:0;min-width:0;border:0}
+.dialog .actions{margin:16px 0}
+.dialog h3{margin:18px 0 12px;font-size:1.2rem}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.dialog dl{background:var(--soft);border-radius:14px;padding:16px;margin:0}
+.fields dt{font-size:.82rem;color:#53647b}
+.fields dd{margin:0;font-size:.96rem;white-space:pre-wrap}
+.fields label{min-width:0}
+.fields textarea{resize:vertical;min-height:78px}
+.fields input,.fields textarea,.fields select{font-weight:400;font-size:1rem}
+.wide{grid-column:1/-1}
+.bottom{position:sticky;bottom:0;background:white;margin-top:16px;border-top:1px solid var(--line);padding:14px 0}
+.bottom p{color:#a63426;width:100%;margin:0}
+.bottom .danger{color:#a63426;border-color:#e7c2bb}
+.bottom button:last-child{margin-left:auto}
+@media(max-width:1220px){
+  .row{flex-direction:column;align-items:stretch}
+  .row .record{width:100%}
+}
+@media(max-width:680px){
+  .stats{grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}
+  .stats button{padding:10px}
+  .tools,.fields{grid-template-columns:minmax(0,1fr)}
+  .row .record{grid-template-columns:minmax(0,1fr) auto;gap:10px}
+  .record>span:nth-child(2),.record .view{grid-column:1/-1}
+  .record>span:nth-child(3){grid-area:1/2;max-width:130px}
+  .dialog form{padding:16px 14px 0}
+  .actions{gap:7px}
+  .actions a{padding:9px 11px}
+}

@@ -1,0 +1,35 @@
+.bar{background:white;border-bottom:1px solid var(--line)}
+.bar>div{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:12px}
+.bar img{width:210px;height:auto}
+.back{display:inline-flex;align-items:center;gap:8px;flex:none;padding:9px 16px;border:1px solid var(--line);border-radius:99px;font-weight:500;color:var(--navy)}
+.back:hover,.back:focus-visible{background:var(--navy);color:white}
+.back svg{color:#ac7900}
+@media(max-width:540px){
+  .bar img{width:155px}
+  .back{font-size:.83rem;gap:4px;padding:10px 6px;border:none}
+}
+
+.shell{--rail:244px;min-height:100dvh;padding-left:var(--rail)}
+.rail{position:fixed;inset:0 auto 0 0;width:var(--rail);z-index:5}
+.sidebar{height:100%;display:flex;flex-direction:column;overflow:auto;background:var(--navy);color:white;padding:0 16px}
+.brand{display:flex;align-items:center;justify-content:space-between;padding:24px 6px;border-bottom:1px solid #ffffff30}
+.brand img{width:196px;height:auto}
+.tabs,.actions{display:grid;gap:6px;padding-block:20px}
+.sidebar button,.actions a,.mobile button{display:flex;align-items:center;gap:10px;cursor:pointer;font:inherit;background:none;color:inherit;border:0;border-radius:10px;padding:10px 14px;text-align:left}
+.sidebar button:hover,.actions a:hover{background:#ffffff14}
+.tabs button[aria-current]{background:#ffca55;color:var(--navy);font-weight:600}
+.actions{margin-top:auto;border-top:1px solid #ffffff30;padding-bottom:max(18px,env(safe-area-inset-bottom))}
+.actions button{color:#ffda86;font-weight:600}
+.mobile,.sidebar .close{display:none}
+.drawer{position:fixed;inset:0 auto 0 0;margin:0;padding:0;border:none;width:min(304px,91vw);max-width:none;height:100dvh;max-height:none}
+.drawer::backdrop{background:#051a3399}
+.drawer .close{display:flex;padding:4px 10px;font-size:1.6rem}
+.drawer img{max-width:74%}
+.shell:has(.drawer[open]){overflow:hidden}
+@media(max-width:800px){
+  .shell{padding-left:0}
+  .rail{display:none}
+  .mobile{display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:4;padding:8px 14px;background:white;border-bottom:1px solid var(--line)}
+  .mobile button{font-size:1.35rem;padding:4px 10px;background:var(--navy);color:white}
+  body:has(.drawer[open]){overflow:hidden}
+}

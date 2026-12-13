@@ -1,0 +1,18 @@
+.panel {
+  max-width: 680px;
+  border: 1px solid #dae3ec;
+  border-top: 3px solid #c79b49;
+  border-radius: 16px;
+  padding: clamp(16px, 3vw, 30px);
+  background: white;
+  color: #132e50;
+  overflow-wrap: anywhere;
+}
+.panel form, .panel { display: grid; gap: 18px; }
+.panel h2, .panel p { margin: 0; }
+.panel p { color: #50647b; font-size: 14px; }
+.panel label { display: grid; gap: 7px; font-size: 14px; font-weight: 600; min-width: 0; }
+.panel input { width: 100%; min-width: 0; padding: 12px; border: 1px solid #bccad9; border-radius: 9px; font: inherit; font-weight: 400; }
+.panel input:focus { outline: 2px solid #31649a; }
+.panel button { justify-self: start; }
+.row { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 225px), 1fr)); }
