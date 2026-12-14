@@ -1,3 +1,4 @@
+import { videoList } from '@/lib/video';
 import { notFound } from 'next/navigation';
 import { db, M, getContent } from '@/lib/db';
 import { isAdmin } from '@/lib/auth';
@@ -22,6 +23,8 @@ export default async function Detail({ params }) {
       {p.status !== 'Published' && <p className="note">Preview: this listing is {p.status}.</p>}
       <h1>{p.title}</h1><p>{where}</p><h2>{price(p)}</h2>
       <div className="gallery">{p.images?.map((src, i) => <Reveal key={src} i={i % 2}><img src={src} alt={p.imageAlt || p.title} /></Reveal>)}</div>
+      {videoList(p.tourVideo).map((url, i) => <video key={url} controls playsInline preload="metadata" aria-label={p.title + ' video tour ' + (i + 1)}
+        src={url} style={{width:'100%',maxHeight:'65vh',display:'block',marginTop:12,borderRadius:16,background:'#0b1f36'}} />)}
       <p className="pre">{p.description || p.short}</p>
       <dl>{rows.filter(r => r[1]).map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
       {p.amenities && <><h3>Amenities</h3><p className="pre">{p.amenities}</p></>}

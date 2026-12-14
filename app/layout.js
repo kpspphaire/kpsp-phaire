@@ -1,4 +1,5 @@
 import './globals.css';
+import { headers } from 'next/headers';
 import Footer from '@/components/Footer';
 import { Outfit } from 'next/font/google';
 import { getContent } from '@/lib/db';
@@ -7,7 +8,14 @@ const font = Outfit({ subsets: ['latin'] });
 export const dynamic = 'force-dynamic';
 export async function generateMetadata() {
   const c = await getContent();
-  const metadataBase = new URL(process.env.SITE_URL || 'https://kpspphaire.in');
+  const requestHeaders = await headers();
+  const host = requestHeaders.get('host');
+  let metadataBase = new URL(process.env.SITE_URL || 'https://kpspphaire.in');
+  // Serve the preview from the same public domain as the shared page.
+  if (host && /^[a-z0-9.-]+(?::\d{1,5})?$/i.test(host) &&
+      !/^(localhost|127\.0\.0\.1|0\.0\.0\.0)(:|$)/i.test(host)) {
+    metadataBase = new URL('https://' + host);
+  }
   const image = {
     url: new URL('/kpsp-share.png', metadataBase).href,
     width: 1200, height: 630, type: 'image/png',

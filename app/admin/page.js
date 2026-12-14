@@ -1,4 +1,6 @@
 'use client';
+import { videoList } from '@/lib/video';
+import VideoInput from './VideoInput';
 import AccountSettings from './AccountSettings';
 import Properties from './Properties';
 import Enquiries from './Enquiries';
@@ -11,13 +13,17 @@ import { F } from '@/lib/fields';
 const TABS = ['dashboard', 'properties', 'leads', 'visits', 'content', 'settings'];
 const call = async (url, method, body) => {
   const r = await fetch(url, { method, body: body && JSON.stringify(body) });
-  const j = await r.json();
-  if (!r.ok) throw new Error(j.error);
+  const j = await r.json().catch(() => null);
+  if (!r.ok || j == null) {
+    const fallback = r.status === 413 ? 'Upload too large.' : 'Server response unavailable (HTTP ' + r.status + '). Refresh the list before retrying.';
+    throw new Error(j?.error || fallback);
+  }
   return j;
 };
 const label = n => n.replace(/([A-Z])/g, ' $1').replace(/^./, c => c.toUpperCase());
 
 export default function AdminPage() {
+  const [videoBusy, setVideoBusy] = useState(false);
   const drawer = useRef(null);
   useEffect(() => {
     const desktop = window.matchMedia('(min-width: 801px)');
@@ -67,6 +73,9 @@ export default function AdminPage() {
   const set = (n, v) => setEdit(e => ({ ...e, d: { ...e.d, [n]: v } }));
   const input = ([n, t = 'text', opts]) => {
     const v = edit.d[n] ?? '';
+    if (n === 'tourVideo') return <VideoInput key={n} value={videoList(v)} busy={videoBusy} setBusy={setVideoBusy}
+      change={urls => setEdit(current => current && current.token === edit.token
+        ? { ...current, d: { ...current.d, tourVideo: urls } } : current)} />;
     return <label key={n}>{label(n)}{n === 'title' && ' *'}
       {t === 'select' ? <select value={v} onChange={e => set(n, e.target.value)}><option value="">Select</option>{opts.map(o => <option key={o}>{o}</option>)}</select>
         : t === 'textarea' ? <textarea value={v} onChange={e => set(n, e.target.value)} />
@@ -81,7 +90,7 @@ export default function AdminPage() {
   const stats = [['Published', count(P, 'Published')], ['Drafts', count(P, 'Draft')], ['Enquiries', L.length], ['New enquiries', count(L, 'New')], ['Follow-ups pending', L.filter(x => x.followUp && !['Booked', 'Lost'].includes(x.status)).length], ['Upcoming visits', V.filter(x => x.date >= today && ['Scheduled', 'Rescheduled'].includes(x.status)).length], ['Completed visits', count(V, 'Completed')], ['Booked', count(L, 'Booked')]];
   const rows = (tab !== 'visits' ? [] : data[tab] || []).filter(r => JSON.stringify(r).toLowerCase().includes(q.toLowerCase()));
   const recent = Object.entries({ Property: P, Enquiry: L, Visit: V }).flatMap(([k, a]) => a.map(x => ({ ...x, k }))).sort((a, b) => b.updatedAt.localeCompare(a.updatedAt)).slice(0, 8);
-  const open = (entity, d = {}) => { setTab(entity); setEdit({ entity, d }); };
+  const open = (entity, d = {}) => { setTab(entity); setEdit({ entity, d, token: Symbol() }); };
 
   const sidebar = (
     <nav className={styles.sidebar} aria-label="Admin navigation">
@@ -154,8 +163,8 @@ export default function AdminPage() {
           <span><button onClick={() => open(tab, r)}>Edit</button>
             <button onClick={() => confirm('Delete this record?') && run(async () => { await call(`/api/admin/${tab}?id=${r._id}`, 'DELETE'); await load(); })}>Delete</button></span>
         </motion.div>)}</>}
-      <AnimatePresence>{edit && <motion.form key={edit.entity} className="form" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} onSubmit={e => { e.preventDefault(); const d = { ...edit.d }; F[edit.entity].forEach(([n, t]) => { if (t === 'list' && d[n]) d[n] = d[n].filter(Boolean); }); save(edit.entity, d); }}>
-        {F[edit.entity].map(input)}<button className="btn">Save</button><button type="button" onClick={() => setEdit(null)}>Cancel</button>
+      <AnimatePresence>{edit && <motion.form key={edit.entity} className="form" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} onSubmit={e => { e.preventDefault(); if (videoBusy) return; const d = { ...edit.d }; F[edit.entity].forEach(([n, t]) => { if (n === 'tourVideo') d[n] = videoList(d[n]); else if (t === 'list' && d[n]) d[n] = d[n].filter(Boolean); }); save(edit.entity, d); }}>
+        {F[edit.entity].map(input)}<button disabled={videoBusy} className="btn">Save</button><button type="button" onClick={() => setEdit(null)}>Cancel</button>
       </motion.form>}</AnimatePresence>
       </div>
     </div>);

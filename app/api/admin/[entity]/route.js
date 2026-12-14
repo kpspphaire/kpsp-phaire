@@ -14,7 +14,23 @@ export async function GET(_, { params }) {
   if (!m) return Response.json({ error: 'Not found' }, { status: 404 });
   return Response.json(await m.find().sort('-createdAt').lean());
 }
-export async function POST(req, { params }) {
+export async function POST(req, context) {
+  try {
+    return await saveRecord(req, context);
+  } catch (e) {
+    const fail = (error, status) => Response.json({ error }, { status });
+    if (e.code === 11000) return fail('A record with these details already exists.', 409);
+    if (e.name === 'CastError' || e.name === 'ValidationError') {
+      const field = e.path || Object.keys(e.errors || {})[0] || 'form fields';
+      return fail('Check ' + field + ' and save again.', 400);
+    }
+    if (e instanceof SyntaxError) return fail('Invalid form data. Please retry.', 400);
+    console.error('Admin save failed', e.name, e.code);
+    return fail('Could not save to the database. Please retry.', 500);
+  }
+}
+
+async function saveRecord(req, { params }) {
   if (!(await isAdmin())) return deny();
   const m = await model(params);
   if (!m) return Response.json({ error: 'Not found' }, { status: 404 });
@@ -44,7 +60,9 @@ export async function POST(req, { params }) {
       return Response.json({ error: 'Property ID or slug already used' }, { status: 400 });
   }
   if (d.price === '') d.price = null;
-  return Response.json(_id ? await m.findByIdAndUpdate(_id, d, { new: true }) : await m.create(d));
+  const saved = _id ? await m.findByIdAndUpdate(_id, d, { new: true }) : await m.create(d);
+  if (!saved) return Response.json({ error: 'Record no longer exists. Refresh the list.' }, { status: 404 });
+  return Response.json(saved);
 }
 export async function DELETE(req, { params }) {
   if (!(await isAdmin())) return deny();
