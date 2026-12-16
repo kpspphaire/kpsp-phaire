@@ -11,7 +11,7 @@ async function find(params) {
 }
 export async function generateMetadata({ params }) {
   const p = await find(params);
-  return p ? { title: p.seoTitle || `${p.title} | KPSP PHAIRE`, description: p.seoDescription || p.short } : {};
+  return p ? { title: p.seoTitle || `${p.title} | KP Spphaire`, description: p.seoDescription || p.short } : {};
 }
 export default async function Detail({ params }) {
   const p = await find(params); if (!p) notFound();

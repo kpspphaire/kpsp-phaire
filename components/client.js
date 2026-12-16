@@ -60,7 +60,7 @@ export function Nav({ content: c }) {
     <dialog ref={drawer} id="mobile-menu" aria-label="Main menu"
       onClick={e => { if (e.clientX > e.currentTarget.getBoundingClientRect().right) e.currentTarget.close(); }}>
       <div className="drawer-top">
-        <img src={c.headerLogo} alt="KPSP PHAIRE" />
+        <img src={c.headerLogo} alt="KP Spphaire" />
         <button type="button" aria-label="Close menu" onClick={() => drawer.current.close()}>
           <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5L19 19M19 5L5 19" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>
         </button>
@@ -74,7 +74,7 @@ export function Nav({ content: c }) {
       </nav>
     </dialog>
     <header className={compact ? 'compact' : ''}>
-      <div className="wrap bar"><Link href="/"><img src={c.headerLogo} alt="KPSP PHAIRE, Real Estate Channel Partner" /></Link>
+      <div className="wrap bar"><Link href="/"><img src={c.headerLogo} alt="KP Spphaire, Real Estate Channel Partner" /></Link>
         <nav className="desk">
           {list}
           <Link className="btn" href="/contact">

@@ -35,7 +35,7 @@ function visitLabel(value) {
 function Actions({ lead }) {
   const number = phone(lead.mobile);
   const valid = /^\d{10,15}$/.test(number);
-  const text = 'Hello ' + (lead.name || '') + ', this is KPSP PHAIRE following up on your enquiry' +
+  const text = 'Hello ' + (lead.name || '') + ', this is KP Spphaire following up on your enquiry' +
     (lead.property ? ' about ' + lead.property : '') + '. Is this a good time to talk?';
   return <div className={styles.actions}>
     {valid && <>

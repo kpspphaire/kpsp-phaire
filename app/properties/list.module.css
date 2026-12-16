@@ -18,7 +18,7 @@
 .count{font-size:1.25rem;margin:30px 0 18px}
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
 .cards>a{overflow-wrap:anywhere}
-.cards figure{aspect-ratio:1.6;background:var(--navy) url('/logo-white-gold.png') center/55% auto no-repeat}
+.cards figure{aspect-ratio:1.6;background:var(--navy) url('/kp-spphaire-white.png') center/55% auto no-repeat}
 .cards figure span{background:#081e39ed;color:#ffdc89}
 .cards h3{line-height:1.3}
 .notice{text-align:center;padding:36px 12px 12px}

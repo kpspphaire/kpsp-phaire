@@ -6,11 +6,11 @@ import styles from './legal.module.css';
 const pages = {
   privacy: {
     title: 'Privacy Policy',
-    description: 'How KPSP PHAIRE handles property enquiries, contact details and site visit requests.',
+    description: 'How KP Spphaire handles property enquiries, contact details and site visit requests.',
   },
   terms: {
     title: 'Terms & Conditions',
-    description: 'Terms for browsing KPSP PHAIRE listings, sending enquiries and requesting property visits.',
+    description: 'Terms for browsing KP Spphaire listings, sending enquiries and requesting property visits.',
   },
   disclaimer: {
     title: 'Disclaimer',
@@ -25,7 +25,7 @@ function getPage(key) {
 
 export async function generateMetadata({ params }) {
   const { title, description } = getPage((await params).page);
-  return { title: `${title} | KPSP PHAIRE`, description };
+  return { title: `${title} | KP Spphaire`, description };
 }
 
 export default async function Legal({ params }) {
@@ -54,7 +54,7 @@ export default async function Legal({ params }) {
             : <section key={index} className={styles.custom}>{block}</section>;
         })}
         <div className={styles.contact}>
-          <h2>Contact KPSP PHAIRE</h2>
+          <h2>Contact KP Spphaire</h2>
           <a href={'mailto:' + content.email}>{content.email}</a>
           <a href={'tel:' + content.phone.replace(/[^+0-9]/g, '')}>{content.phone}</a>
         </div>

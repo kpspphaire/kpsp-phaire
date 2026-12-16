@@ -19,7 +19,7 @@
 .service{display:grid;grid-template-columns:35% 1fr;overflow:hidden;border-radius:22px;border:1px solid var(--line)}
 .service:hover,.service:focus-visible{border-color:var(--gold)}
 .service img{width:100%;height:100%;object-fit:cover}
-.service div{padding:26px;display:flex;flex-direction:column;align-items:start}
+.service div{padding:26px;display:flex;flex-direction:column;align-items:flex-start}
 .service h2{font-size:1.5rem}
 .service p{margin:12px 0 20px}
 .service strong{margin-top:auto;color:#855b03;font-weight:600}

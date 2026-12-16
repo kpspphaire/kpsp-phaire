@@ -32,8 +32,8 @@ export default function Footer({ content: c }) {
       </div>
       <div className="footer-grid">
         <div className="footer-brand">
-          <Link href="/" aria-label="KPSP PHAIRE home">
-            <img src={c.footerLogo} width="768" height="210" loading="lazy" alt="KPSP PHAIRE — Real Estate Channel Partner" />
+          <Link href="/" aria-label="KP Spphaire home">
+            <img src={c.footerLogo} width="768" height="170" loading="lazy" alt="KP Spphaire — Real Estate Channel Partner" />
           </Link>
           <p>{c.footer}</p>
           <SocialLinks content={c} />
